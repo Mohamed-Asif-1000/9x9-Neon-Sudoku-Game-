@@ -1,0 +1,261 @@
+/* General Styling*/
+body {
+    background: linear-gradient(135deg, #0fffc1, #00ff6a, #00ffea, #0fffc1);
+    background-size: 400% 400%;
+    animation: neonGradient 15s ease infinite;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;     
+    margin: 0;
+    padding: 0;   
+    min-height: 100vh;
+}
+@keyframes neonGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.card {
+    width: 90%;           
+    max-width: 600px;     
+    border-radius: 12px;
+    padding:20px;
+    background-color: rgba(0,0,0,0.85);
+    box-shadow: 0 0 25px #00ff00;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+h1 {
+   color: #e0ffbf; 
+    text-align: center;
+    text-shadow: 0 0 8px #e0ffbf, 0 0 15px #00ff00; 
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Sudoku Board */
+.sudokuboard {
+    display: grid;
+    grid-template-columns: repeat(9, 60px);
+    grid-template-rows: repeat(9, 60px);
+    gap: 2px; 
+    border: 4px solid #00ff00; 
+    margin: 20px auto;
+    width: fit-content;
+    background-color: #111;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+/* Cells */
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 1px solid #c0c0c0;
+    background: #ffffff; 
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.cell.empty {
+    background-color: #0a0a0a;
+    color: #00ff00;
+    cursor: pointer;
+    transition: all 0.2s, box-shadow 0.2s;
+}
+
+.cell.empty:hover {
+    background-color: #002200; 
+    box-shadow: 0 0 10px #00ff00;
+}
+/*Pre filled cells*/
+.cell.given {
+    background-color: #001100; 
+    color: #00ff00;
+    cursor: default;
+    font-weight: bold;
+}
+
+/* Wrong cells */
+.cell.wrong {
+    background-color: #330000;
+    color: #ff3333; 
+    box-shadow: 0 0 10px #ff3333;
+}
+.cell:nth-child(3n) {
+    border-right: 3px solid #00ff00;
+}
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54),
+.cell:nth-child(n+73):nth-child(-n+81) {
+    border-bottom: 3px solid #00ff00;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    width:max-content;
+    height:max-content;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #00ff00; 
+    background-color: #111111; 
+    color: #00ff00; 
+    cursor: pointer;
+    padding: 5px;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px #00ff00;
+}
+button:hover {
+    background-color: #00ff00; 
+    color: #111111; 
+    box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+}
+button:disabled {
+    background-color: #222222;
+    color: #555555;
+    border-color: #555555;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Check Answer Button */
+#checkAnswer {
+    width: 120px;
+    height: 40px;
+    border-color: #00ffff;
+    color: #00ffff;
+}
+#checkAnswer:hover {
+    background-color: #00ffff; 
+    color: #111111; 
+    box-shadow: 0 0 20px #00ffff,0 0 40px #00ffff;
+}
+
+/* Reveal Answer Button */
+#revealAnswer {
+    width: 120px;
+    height: 40px;
+    border-color: #f50ec3; 
+    color: #f50ec3;
+}
+#revealAnswer:hover {
+   background-color: #f50ec3; 
+   color: #111111; 
+   box-shadow: 0 0 20px #f50ec3,0 0 40px #f50ec3;
+}
+
+/* New Game Button */
+#newGame {
+    width: 150px;
+    height: 40px;
+    border-color: #f1ff00; 
+    color: #f1ff00;
+}
+#newGame:hover {
+    background-color: #f1ff00; 
+    color: #111111; 
+    box-shadow: 0 0 20px #f1ff00,0 0 40px #f1ff00;
+}
+
+/* Messages */
+#message.success {
+    color: #28a745; 
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#message.wrong {
+    color: #dc3545;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+/* Responsiveness Styles*/
+/* max-width: 946px */
+@media (max-width: 946px) {
+    .card { 
+        max-width: 500px; 
+        padding: 15px; 
+    }
+    .sudokuboard { 
+        grid-template-columns: repeat(9, 50px); 
+        grid-template-rows: repeat(9, 50px); 
+    }
+    .cell { 
+        font-size: 18px; 
+    }
+    button { 
+        font-size: 13px; 
+        padding: 6px 12px; 
+    }
+}
+
+/* max-width: 720px */
+@media (max-width: 720px) {
+    .card { 
+        max-width: 420px; 
+        padding: 12px; 
+    }
+    .sudokuboard { 
+        grid-template-columns: repeat(9, 42px); 
+        grid-template-rows: repeat(9, 42px); 
+    }
+    .cell { 
+        font-size: 16px; 
+    }
+}
+
+/* max-width: 480px */
+@media (max-width: 480px) {
+    .card { 
+        max-width: 350px; 
+        padding: 10px; }
+    .sudokuboard { 
+        grid-template-columns: repeat(9, 35px); 
+        grid-template-rows: repeat(9, 35px); 
+    }
+    .cell { 
+        font-size: 14px; 
+    }
+    .button-container { 
+        flex-direction: column; 
+        gap: 10px; 
+    }
+    button { 
+        width: 100%; 
+        font-size: 13px; 
+    }
+}
+
+/* max-width:360px */
+@media (max-width: 360px) {
+    .card {
+        max-width: 97%;    
+        padding: 5px;
+    }
+
+    .sudokuboard {
+        grid-template-columns: repeat(9, 1fr);
+        grid-template-rows: repeat(9, 1fr);
+        width: 95%;         
+        aspect-ratio: 1 / 1; 
+    }
+
+    .cell {
+        font-size: 10px;    
+        border-width: 1px;
+    }
+}
